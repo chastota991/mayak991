@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Контакты — Частота 99.1</title>
+<meta name="description" content="Свяжитесь с проектом «Частота 99.1»: вопросы о программах, сотрудничество и обратная связь.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site">
+  <nav class="nav">
+    <a class="brand" href="index.html" aria-label="Частота 99.1">
+      <span class="name">Частота 99.1</span>
+      <span class="freq">Маяк для заблудших</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" data-i18n>Главная</a>
+      <a href="index.html" lang="en" data-i18n>Home</a>
+      <a href="about.html" data-i18n>О проекте</a>
+      <a href="about.html" lang="en" data-i18n>About</a>
+      <a href="programs.html" data-i18n>Программы</a>
+      <a href="programs.html" lang="en" data-i18n>Programs</a>
+      <a href="stories.html" data-i18n>Истории</a>
+      <a href="stories.html" lang="en" data-i18n>Stories</a>
+      <a href="contact.html" data-i18n>Контакты</a>
+      <a href="contact.html" lang="en" data-i18n>Contact</a>
+      <div class="lang-switch" role="group" aria-label="Язык / Language">
+        <button data-lang="ru" aria-pressed="true">RU</button>
+        <button data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="freq-tag" data-i18n>Контакты</div>
+  <div class="freq-tag" lang="en" data-i18n>Contact</div>
+  <h1><em data-i18n>Свяжитесь с нами</em><em lang="en" data-i18n>Get in touch</em></h1>
+  <p class="lede" data-i18n>Вопросы о программах, сотрудничество или просто письмо на частоте 99.1.</p>
+  <p class="lede" lang="en" data-i18n>Questions about programs, collaboration, or just a letter on frequency 99.1.</p>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="grid cols-2">
+      <div class="card">
+        <h3 data-i18n>Программы</h3>
+        <h3 lang="en" data-i18n>Programs</h3>
+        <p data-i18n>Если хотите узнать больше об AuthorEditor или Carousel Editor, цене и условиях — напишите нам.</p>
+        <p lang="en" data-i18n>If you would like to know more about AuthorEditor or Carousel Editor, pricing, and terms — write to us.</p>
+        <p data-i18n>Email: <a href="mailto:hello@chastota991.example">hello@chastota991.example</a></p>
+      </div>
+      <div class="card">
+        <h3 data-i18n>Проект</h3>
+        <h3 lang="en" data-i18n>Project</h3>
+        <p data-i18n>Идеи, предложения об истории, пожелания читателей — письма без адреса иногда доходят до адресата.</p>
+        <p lang="en" data-i18n>Ideas, story suggestions, readers' wishes — letters without an address sometimes do reach their addressee.</p>
+        <p data-i18n>Email: <a href="mailto:radio@chastota991.example">radio@chastota991.example</a></p>
+      </div>
+    </div>
+
+    <div class="kicker" style="margin-top:46px" data-i18n>Напишите нам</div>
+    <div class="kicker" style="margin-top:46px" lang="en" data-i18n>Write to us</div>
+    <form class="card" style="margin-top:14px;max-width:640px" id="contactForm">
+      <div style="display:grid;gap:14px">
+        <div><label for="cf-name" data-i18n>Ваше имя</label><label for="cf-name" lang="en" data-i18n>Your name</label><br>
+          <input id="cf-name" name="name" type="text" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px">
+        </div>
+        <div><label for="cf-email" data-i18n>Email</label><label for="cf-email" lang="en" data-i18n>Email</label><br>
+          <input id="cf-email" name="email" type="email" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px">
+        </div>
+        <div><label for="cf-msg" data-i18n>Сообщение</label><label for="cf-msg" lang="en" data-i18n>Message</label><br>
+          <textarea id="cf-msg" name="message" rows="5" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px"></textarea>
+        </div>
+        <div>
+          <button class="btn solid" type="submit" data-i18n>Отправить</button>
+          <button class="btn solid" type="submit" lang="en" data-i18n>Send</button>
+        </div>
+        <p id="formNote" class="hidden" style="color:var(--gold)" data-i18n>Спасибо! Это демонстрационная форма — сообщение никуда не отправляется. Обратитесь к нам по email.</p>
+        <p id="formNote" class="hidden" style="color:var(--gold)" lang="en" data-i18n>Thank you! This is a demo form — the message is not sent anywhere. Please reach us by email.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<footer class="site">
+  <div data-i18n>Частота 99.1 — маяк для заблудших. Если слышишь нас — оставайся.</div>
+  <div lang="en" data-i18n>Frequency 99.1 — a beacon for the lost. If you hear us — stay.</div>
+  <div class="freq">99.1</div>
+</footer>
+<script src="js/i18n.js"></script>
+<script>
+(function () {
+  "use strict";
+  var form = document.getElementById("contactForm");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("formNote").classList.remove("hidden");
+  });
+})();
+</script>
+</body>
+</html>
