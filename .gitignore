@@ -1,1 +1,5 @@
 deploy.cmd
+server.js
+editor.html
+data.json
+start-editor.cmd
