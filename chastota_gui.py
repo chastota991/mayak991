@@ -200,6 +200,131 @@ class CardEditor(QWidget):
         return self.list_widget.export()
 
 
+# Реестр типов блоков, доступных для размещения на главной странице.
+BLOCK_TYPES = {
+    "hero":     "Заставка (главная)",
+    "manifest": "Манифест",
+    "columns":  "Рубрики-карточки",
+    "about":    "О проекте (вступление + рубрики + сериал)",
+    "programs": "Программы",
+    "contact":  "Контакты",
+    "stories":  "Истории",
+    "texts":    "Тексты",
+    "posts":    "Посты",
+}
+DEFAULT_LAYOUT = ["hero", "manifest", "columns", "about", "programs",
+                  "contact", "stories", "texts", "posts"]
+
+# Пользовательский список-виджет строк блоков.
+class BlockListWidget(QListWidget):
+    def __init__(self):
+        super().__init__()
+        self.types = dict(BLOCK_TYPES)
+
+    def set_blocks(self, blocks):
+        self.clear()
+        for b in blocks:
+            label = self.types.get(b, b)
+            item = QListWidgetItem(label)
+            item.setData(Qt.UserRole, b)
+            self.addItem(item)
+
+    def blocks(self):
+        out = []
+        for i in range(self.count()):
+            it = self.item(i)
+            out.append(it.data(Qt.UserRole))
+        return out
+
+
+class LayoutEditor(QWidget):
+    """Вкладка управления структурой (redirect/порядок блоков) главной страницы."""
+
+    def __init__(self):
+        super().__init__()
+        self._loading = False
+        lay = QVBoxLayout(self)
+        info = QLabel(
+            "Порядок и набор разделов сайта. Переставляйте, добавляйте или удаляйте целые "
+            "блоки — сайт соберётся в том порядке, который указан здесь."
+        )
+        info.setWordWrap(True)
+        lay.addWidget(info)
+
+        self.list_widget = BlockListWidget()
+        lay.addWidget(self.list_widget, 1)
+
+        row = QHBoxLayout()
+        btn_up = QPushButton("Вверх")
+        btn_up.clicked.connect(lambda: self.move_sel(-1))
+        btn_down = QPushButton("Вниз")
+        btn_down.clicked.connect(lambda: self.move_sel(1))
+        btn_del = QPushButton("Удалить")
+        btn_del.clicked.connect(self.remove_sel)
+        btn_add = QPushButton("Добавить блок")
+        btn_add.clicked.connect(self.add_block)
+        row.addWidget(btn_up)
+        row.addWidget(btn_down)
+        row.addWidget(btn_del)
+        row.addWidget(btn_add)
+        lay.addLayout(row)
+
+        hint = QLabel("Блок «Заставка» обычно идёт первым и не имеет подписи «Раздел».")
+        hint.setWordWrap(True)
+        hint.setStyleSheet("color:#777")
+        lay.addWidget(hint)
+
+    def load_blocks(self, blocks):
+        self._loading = True
+        self.list_widget.set_blocks(blocks)
+        self._loading = False
+
+    def blocks(self):
+        return self.list_widget.blocks()
+
+    def move_sel(self, delta):
+        row = self.list_widget.currentRow()
+        if row < 0:
+            return
+        new = row + delta
+        if new < 0 or new >= self.list_widget.count():
+            return
+        items = self.list_widget.blocks()
+        items[row], items[new] = items[new], items[row]
+        self.list_widget.set_blocks(items)
+        self.list_widget.setCurrentRow(new)
+
+    def remove_sel(self):
+        row = self.list_widget.currentRow()
+        if row < 0:
+            return
+        items = self.list_widget.blocks()
+        removed = items.pop(row)
+        items = [b for b in items if b != removed]
+        self.list_widget.set_blocks(items)
+        if items:
+            self.list_widget.setCurrentRow(min(row, len(items) - 1))
+
+    def add_block(self):
+        avail = [key for key in BLOCK_TYPES
+                 if key not in self.list_widget.blocks()]
+        if not avail:
+            QMessageBox.information(self, "Блоки", "Все типы блоков уже добавлены.")
+            return
+        from PySide6.QtWidgets import QInputDialog
+        labels = {key: BLOCK_TYPES[key] for key in avail}
+        label, ok = QInputDialog.getItem(
+            self, "Добавить блок", "Выберите тип блока:",
+            list(labels.values()), 0, False)
+        if not ok:
+            return
+        key = [k for k, v in labels.items() if v == label][0]
+        items = self.list_widget.blocks()
+        items.append(key)
+        self.list_widget.set_blocks(items)
+        self.list_widget.setCurrentRow(len(items) - 1)
+
+
 class PublishWorker(QRunnable):
     """Запускает deploy.cmd в фоновом потоке и сообщает результат."""
 
@@ -426,6 +551,10 @@ class MainWindow(QMainWindow):
         )
         self.tabs.addTab(footer_tab, "Подвал")
 
+        # --- Структура ---
+        self.layout_editor = LayoutEditor()
+        self.tabs.addTab(self.layout_editor, "Структура")
+
         self.log = QPlainTextEdit()
         self.log.setReadOnly(True)
         self.log.setMaximumHeight(140)
@@ -476,6 +605,8 @@ class MainWindow(QMainWindow):
                 src = self.data if section == "_footer" else self.data.get(section, {})
                 self._fill_form_widget(w, src)
 
+        self.layout_editor.load_blocks(self.data.get("layout") or DEFAULT_LAYOUT)
+
     def _fill_form_widget(self, w, src):
         for key, inp in w._inputs.items():
             val = src.get(key, "")
@@ -486,6 +617,7 @@ class MainWindow(QMainWindow):
 
     def collect_data(self):
         """Переносит значение всех полей обратно в self.data."""
+        self.data["layout"] = self.layout_editor.blocks()
         # списки
         self.data["stories"] = self.stories_editor.export()
         self.data["texts"] = self.texts_editor.export()
