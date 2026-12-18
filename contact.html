@@ -35,9 +35,7 @@
       </div>
     </div>
   </nav>
-</header>
-
-<section class="hero">
+</header><section class="hero">
   <div class="freq-tag" data-i18n>Контакты</div>
   <div class="freq-tag" lang="en" data-i18n>Contact</div>
   <h1><em data-i18n>Свяжитесь с нами</em><em lang="en" data-i18n>Get in touch</em></h1>
@@ -69,13 +67,13 @@
     <form class="card" style="margin-top:14px;max-width:640px" id="contactForm">
       <div style="display:grid;gap:14px">
         <div><label for="cf-name" data-i18n>Ваше имя</label><label for="cf-name" lang="en" data-i18n>Your name</label><br>
-          <input id="cf-name" name="name" type="text" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px">
+          <input id="cf-name" type="text" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px">
         </div>
-        <div><label for="cf-email" data-i18n>Email</label><label for="cf-email" lang="en" data-i18n>Email</label><br>
-          <input id="cf-email" name="email" type="email" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px">
+        <div><label for="cf-email" data-i18n>Email</label><br>
+          <input id="cf-email" type="email" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px">
         </div>
         <div><label for="cf-msg" data-i18n>Сообщение</label><label for="cf-msg" lang="en" data-i18n>Message</label><br>
-          <textarea id="cf-msg" name="message" rows="5" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px"></textarea>
+          <textarea id="cf-msg" rows="5" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px"></textarea>
         </div>
         <div>
           <button class="btn solid" type="submit" data-i18n>Отправить</button>
@@ -101,7 +99,8 @@
   if (!form) return;
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    document.getElementById("formNote").classList.remove("hidden");
+    var n = document.getElementById("formNote");
+    if (n) n.classList.remove("hidden");
   });
 })();
 </script>
