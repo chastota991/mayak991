@@ -6,6 +6,14 @@
 <title>Частота 99.1 — маяк для заблудших</title>
 <meta name="description" content="Авторский философско-литературный проект «Частота 99.1». Истории о людях, надежде, потерях и свете внутри человека. Программы AuthorEditor и Carousel Editor.">
 <link rel="stylesheet" href="css/style.css">
+<style>
+.hidden{display:none!important}
+.panel{display:none}
+.panel.active{display:block}
+.demo-sections .sec-title{font-family:Georgia,serif;font-weight:400;color:var(--gold,#C5A36A);opacity:.55;margin:34px 0 -6px;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem}
+.divider{border:0;border-top:1px solid var(--line,rgba(197,163,106,.25));margin:26px 0}
+.full{width:100%}
+</style>
 </head>
 <body>
 <header class="site">
@@ -30,80 +38,399 @@
       <a href="contact.html" data-i18n>Контакты</a>
       <a href="contact.html" lang="en" data-i18n>Contact</a>
       <div class="lang-switch" role="group" aria-label="Язык / Language">
-        <button data-lang="ru" aria-pressed="true">RU</button>
+        <button data-lang="ru" class="active" aria-pressed="true">RU</button>
         <button data-lang="en" aria-pressed="false">EN</button>
       </div>
     </div>
   </nav>
-</header><section class="hero">
-  <div class="freq-tag" data-i18n>Частота 99.1</div>
-  <div class="freq-tag" lang="en" data-i18n>Frequency 99.1</div>
-  <h1><em data-i18n>Маяк для заблудших</em><em lang="en" data-i18n>A Beacon for the Lost</em></h1>
-  <p class="lede" data-i18n>Авторский философско-литературный проект. Истории о людях, надежде, потерях, выборе и свете внутри человека.</p>
-  <p class="lede" lang="en" data-i18n>An author's philosophical-literary project. Stories about people, hope, losses, choices, and the light inside every person.</p>
-  <div class="wave" aria-hidden="true">··· 99.1 ···</div>
-  <nav class="quick">
-    <a class="btn solid" href="stories.html" data-i18n>Читать истории</a>
-    <a class="btn solid" href="stories.html" lang="en" data-i18n>Read stories</a>
-    <a class="btn" href="programs.html" data-i18n>Наши программы</a>
-    <a class="btn" href="programs.html" lang="en" data-i18n>Our programs</a>
-  </nav>
-</section>
+</header>
+<div id="root"></div>
+<footer class="site" id="siteFoot"></footer>
 
-<section class="manifest">
-  <div class="wrap">
-    <div class="kicker" data-i18n>Манифест</div>
-    <div class="kicker" lang="en" data-i18n>Manifesto</div>
-    <h2 class="section-title" data-i18n>Свет для тех, кто ищет дорогу</h2>
-    <h2 class="section-title" lang="en" data-i18n>Light for those who seek a way</h2>
-    <p data-i18n>Бывает, что дорога исчезает не потому, что ты свернул не туда. Иногда просто заканчиваются силы идти. Ты перестаёшь понимать, куда двигаться, кому верить и ради чего просыпаться. Но даже в самой густой темноте есть вещи, которые продолжают светить.</p>
-    <p lang="en" data-i18n>Sometimes the road disappears not because you turned the wrong way. Sometimes the strength to keep going simply runs out. You stop understanding where to move, whom to trust, and why to wake up. But even in the densest darkness there are things that keep shining.</p>
-    <p class="gold" data-i18n>Не обязательно сразу находить весь путь. Иногда достаточно увидеть следующий шаг.</p>
-    <p class="gold" lang="en" data-i18n>You don't have to find the whole way at once. Sometimes seeing the next step is enough.</p>
-    <p class="gold" data-i18n>Если ты здесь — значит, ещё не всё потеряно.</p>
-    <p class="gold" lang="en" data-i18n>If you are here — not everything is lost yet.</p>
-    <blockquote class="quote" data-i18n>«Маяк не спрашивает корабль, почему тот заблудился. Он просто продолжает светить».</blockquote>
-    <blockquote class="quote" lang="en" data-i18n>&quot;The lighthouse does not ask a ship why it lost its way. It simply keeps shining.&quot;</blockquote>
-  </div>
-</section>
+<script>
+(function(){
+  var DATA = {
+    "stories": [
+      {"title":"Она всегда говорила, что у неё всё хорошо","title_en":"She always said everything was fine","text":"Но однажды ей просто захотелось, чтобы кто-нибудь спросил ещё раз.","text_en":"But one day she simply wanted someone to ask one more time."},
+      {"title":"Письмо, которое отец так и не отправил","title_en":"The letter a father never sent","text":"Иногда самые важные слова остаются в ящике стола.","text_en":"Sometimes the most important words stay in a desk drawer."},
+      {"title":"Она начала жизнь в пятьдесят","title_en":"She started life at fifty","text":"И впервые перестала спрашивать разрешения быть счастливой.","text_en":"And for the first time stopped asking permission to be happy."},
+      {"title":"Он каждый вечер накрывал на двоих","title_en":"He set the table for two every evening","text":"Хотя уже три года жил один.","text_en":"Even though he had lived alone for three years."},
+      {"title":"Он боялся позвонить дочери","title_en":"He was afraid to call his daughter","text":"Иногда гордость стоит нам гораздо дороже, чем мы думаем.","text_en":"Sometimes pride costs us far more than we think."},
+      {"title":"Она оставила ему половину яблока","title_en":"She gave him half an apple","text":"Иногда забота выглядит совсем незаметно.","text_en":"Sometimes care looks completely unnoticeable."},
+      {"title":"Он впервые сказал дочери: «Прости»","title_en":"He said sorry to his daughter for the first time","text":"И это оказалось труднее, чем он думал.","text_en":"And it turned out to be harder than he thought."},
+      {"title":"Она оставляла свет в окне","title_en":"She kept a light in the window","text":"Даже когда никто не обещал вернуться.","text_en":"Even when no one promised to come back."}
+    ],
+    "texts": [],
+    "posts": [],
+    "index": {
+      "hero_freq":"Частота 99.1","hero_freq_en":"Frequency 99.1","hero_title":"Маяк для заблудших","hero_title_en":"A Beacon for the Lost",
+      "hero_lede":"Авторский философско-литературный проект. Истории о людях, надежде, потерях, выборе и свете внутри человека.",
+      "hero_lede_en":"An author's philosophical-literary project. Stories about people, hope, losses, choices, and the light inside every person.",
+      "btn_stories":"Читать истории","btn_stories_en":"Read stories","btn_programs":"Наши программы","btn_programs_en":"Our programs",
+      "manifest_kicker":"Манифест","manifest_kicker_en":"Manifesto",
+      "manifest_title":"Свет для тех, кто ищет дорогу","manifest_title_en":"Light for those who seek a way",
+      "manifest_lead":"Бывает, что дорога исчезает не потому, что ты свернул не туда. Иногда просто заканчиваются силы идти. Ты перестаёшь понимать, куда двигаться, кому верить и ради чего просыпаться. Но даже в самой густой темноте есть вещи, которые продолжают светить.",
+      "manifest_lead_en":"Sometimes the road disappears not because you turned the wrong way. Sometimes the strength to keep going simply runs out. You stop understanding where to move, whom to trust, and why to wake up. But even in the densest darkness there are things that keep shining.",
+      "manifest_gold1":"Не обязательно сразу находить весь путь. Иногда достаточно увидеть следующий шаг.",
+      "manifest_gold1_en":"You don't have to find the whole way at once. Sometimes seeing the next step is enough.",
+      "manifest_gold2":"Если ты здесь — значит, ещё не всё потеряно.",
+      "manifest_gold2_en":"If you are here — not everything is lost yet.",
+      "manifest_quote":"«Маяк не спрашивает корабль, почему тот заблудился. Он просто продолжает светить».",
+      "manifest_quote_en":"The lighthouse does not ask a ship why it lost its way. It simply keeps shining.",
+      "columns_kicker":"Рубрики","columns_kicker_en":"Columns","columns_title":"Настройся на свою частоту","columns_title_en":"Tune in to your frequency",
+      "columns":[
+        {"num":"99.1","title":"Маяк 99.1","title_en":"Beacon 99.1","text":"Надежда, жизненный путь, поиск себя и преодоление трудностей.","text_en":"Hope, the path of life, finding yourself, and overcoming hardship."},
+        {"num":"✦","title":"Библиотека души","title_en":"Library of the Soul","text":"Философия, психология, короткие рассказы и размышления.","text_en":"Philosophy, psychology, short stories, and reflections."},
+        {"num":"♥","title":"Человеческое тепло","title_en":"Human Warmth","text":"Отношения, доброта, одиночество, поддержка и сострадание.","text_en":"Relationships, kindness, solitude, support, and compassion."}
+      ]
+    },
+    "about": {
+      "hero_freq":"О проекте","hero_freq_en":"About","hero_title":"Территория света 99.1","hero_title_en":"The Territory of Light 99.1",
+      "hero_lede":"Место для тех, кто ищет дорогу, ответы и немного света.","hero_lede_en":"A place for those who are looking for a way, for answers, and for a little light.",
+      "intro_kicker":"О проекте","intro_kicker_en":"About","intro_title":"Не просто красивые цитаты, а свой мир","intro_title_en":"Not just pretty quotes, but a world of its own",
+      "intro_p1":"«Частота 99.1» — авторский философско-литературный проект. Это не страница с мотивационными фразами, а пространство с собственной историей, голосом, атмосферой и постоянными героями.",
+      "intro_p1_en":"Frequency 99.1 is an author's philosophical-literary project. It is not a page of motivational quotes but a space with its own story, voice, atmosphere, and recurring characters.",
+      "intro_p2":"Идея проекта — так, будто человек не просто открывает страницу, а настраивается на особую радиочастоту, где его понимают. Здесь говорят о надежде, одиночестве, выборе, потерях и человеческом тепле.",
+      "intro_p2_en":"The idea is that a person does not just open a page but tunes into a special radio frequency where they are understood. Here we talk about hope, solitude, choice, losses, and human warmth.",
+      "columns_kicker":"Рубрики","columns_kicker_en":"Columns","columns_title":"Четыре постоянных направления","columns_title_en":"Four standing directions",
+      "columns":[
+        {"num":"01","title":"Радио 99.1","title_en":"Radio 99.1","text":"Короткие послания читателям — голос проекта, который звучит в ночном эфире.","text_en":"Short messages to readers — the voice of the project sounding on the night airwaves."},
+        {"num":"02","title":"Библиотека души","title_en":"Library of the Soul","text":"Философские размышления и литературные миниатюры для вдумчивого чтения.","text_en":"Philosophical reflections and literary miniatures for thoughtful reading."},
+        {"num":"03","title":"Истории у маяка","title_en":"Stories by the Beacon","text":"Художественные рассказы с повторяющимися героями и продолжением.","text_en":"Fictional stories with recurring characters and sequels."},
+        {"num":"04","title":"Письма без адреса","title_en":"Letters Without an Address","text":"Эмоциональные обращения к людям, которых мы помним, но уже не можем встретить.","text_en":"Emotional addresses to people we remember but can no longer meet."}
+      ],
+      "serial_kicker":"Литературный сериал","serial_kicker_en":"Literary serial","serial_title":"Тайна старой радиостанции","serial_title_en":"The mystery of the old radio station",
+      "serial_lead":"В вымышленном городе Мышкине есть заброшенный маяк, на котором когда-то работала радиостанция 99.1. По ночам приёмник включается сам, и из пустоты звучит голос, который, кажется, знает каждого, кто его слушает.",
+      "serial_lead_en":"In the fictional town of Myshkin there is an abandoned lighthouse where the radio station 99.1 once worked. At night the receiver switches on by itself, and out of the emptiness a voice speaks that seems to know everyone who listens.",
+      "serial_chars":[
+        {"name":"Анна","name_en":"Anna","text":"Женщина, которая перестала верить, что её кто-нибудь услышит. Хранит письмо, которое изменит всё.","text_en":"A woman who stopped believing anyone would hear her. She keeps a letter that will change everything."},
+        {"name":"Михаил","name_en":"Mikhail","text":"Человек, который однажды узнал, кто выключил последнюю передачу маяка.","text_en":"A man who once learned who switched off the beacon's last broadcast."},
+        {"name":"Александр Ветров","name_en":"Aleksandr Vetrov","text":"Голос ночного Мышкина. Читал письма тех, кому не с кем было поговорить. Его последняя передача — до сих пор не закончена.","text_en":"The voice of night-time Myshkin. He read letters from those with no one to talk to. His last broadcast is still unfinished."}
+      ],
+      "serial_quote":"«Иногда сигнал приходит именно тогда, когда человек перестаёт ждать ответа».",
+      "serial_quote_en":"Sometimes a signal arrives exactly when a person stops waiting for an answer."
+    },
+    "programs": {
+      "hero_freq":"Программы","hero_freq_en":"Programs","hero_title":"Инструменты для созидания","hero_title_en":"Tools for creation",
+      "hero_lede":"Программы проекта «Частота 99.1» — для писателей, рассказчиков и тех, кто создаёт свой мир и делится им.",
+      "hero_lede_en":"Frequency 99.1 programs — for writers, storytellers, and those who build their own world and share it.",
+      "programs":[
+        {"pill":"Для писателей","pill_en":"For writers","name":"AuthorEditor","tagline":"Интегрированная среда разработки (IDE) для писателей.","tagline_en":"An integrated development environment (IDE) for writers.",
+         "body":"AuthorEditor объединяет всё, что нужно для работы над текстом — от черновика до готовой рукописи — в одном пространстве:","body_en":"AuthorEditor brings together everything you need to work on a text — from draft to finished manuscript — in one space:",
+         "features":["Текстовый редактор, созданный для длинных произведений.","Инструменты планирования структуры, сцен и персонажей.","Глубокий литературный анализ готового текста."],
+         "features_en":["A text editor designed for long-form work.","Planning tools for structure, scenes, and characters.","Deep literary analysis of your finished text."],
+         "price":"Цена уточняется","price_en":"Price TBD","call":"Спросить о программе","call_en":"Ask about the program"},
+        {"pill":"Для соцсетей","pill_en":"For social media","name":"Carousel Editor","tagline":"Мощный редактор каруселей для социальных сетей.","tagline_en":"A powerful carousel editor for social media.",
+         "body":"Carousel Editor помогает создавать заметные и аккуратные карусели — от обложки до последнего слайда — для тех, кто ведёт авторский проект и хочет говорить со своей аудиторией узнаваемо.","body_en":"Carousel Editor helps you create striking, neat carousels — from cover to last slide — for those running an author project and wanting to speak to their audience recognisably.",
+         "features":["Единый визуальный стиль и шаблоны обложек.","Быстрая сборка многослайдовых публикаций."],
+         "features_en":["A consistent visual style and cover templates.","Fast assembly of multi-slide posts."],
+         "price":"Цена уточняется","price_en":"Price TBD","call":"Спросить о программе","call_en":"Ask about the program"}
+      ]
+    },
+    "contact": {
+      "hero_freq":"Контакты","hero_freq_en":"Contact","hero_title":"Свяжитесь с нами","hero_title_en":"Get in touch",
+      "hero_lede":"Вопросы о программах, сотрудничество или просто письмо на частоте 99.1.","hero_lede_en":"Questions about programs, collaboration, or just a letter on frequency 99.1.",
+      "card1_title":"Программы","card1_title_en":"Programs","card1_text":"Если хотите узнать больше об AuthorEditor или Carousel Editor, цене и условиях — напишите нам.","card1_text_en":"If you would like to know more about AuthorEditor or Carousel Editor, pricing, and terms — write to us.","card1_email":"hello@chastota991.example",
+      "card2_title":"Проект","card2_title_en":"Project","card2_text":"Идеи, предложения об истории, пожелания читателей — письма без адреса иногда доходят до адресата.","card2_text_en":"Ideas, story suggestions, readers' wishes — letters without an address sometimes do reach their addressee.","card2_email":"radio@chastota991.example",
+      "form_kicker":"Напишите нам","form_kicker_en":"Write to us","form_name":"Ваше имя","form_name_en":"Your name","form_email":"Email","form_msg":"Сообщение","form_msg_en":"Message","form_btn":"Отправить","form_btn_en":"Send",
+      "form_note":"Спасибо! Это демонстрационная форма — сообщение никуда не отправляется. Обратитесь к нам по email.","form_note_en":"Thank you! This is a demo form — the message is not sent anywhere. Please reach us by email."
+    },
+    "footer_text":"Частота 99.1 — маяк для заблудших. Если слышишь нас — оставайся.",
+    "footer_text_en":"Frequency 99.1 — a beacon for the lost. If you hear us — stay."
+  };
 
-<section>
-  <div class="wrap">
-    <div class="kicker" data-i18n>Рубрики</div>
-    <div class="kicker" lang="en" data-i18n>Columns</div>
-    <h2 class="section-title" data-i18n>Настройся на свою частоту</h2>
-    <h2 class="section-title" lang="en" data-i18n>Tune in to your frequency</h2>
-    <div class="grid cols-3">
-      <div class="card">
-        <div class="num">99.1</div>
-        <h3 data-i18n>Маяк 99.1</h3>
-        <h3 lang="en" data-i18n>Beacon 99.1</h3>
-        <p data-i18n>Надежда, жизненный путь, поиск себя и преодоление трудностей.</p>
-        <p lang="en" data-i18n>Hope, the path of life, finding yourself, and overcoming hardship.</p>
-      </div>
-      <div class="card">
-        <div class="num">✦</div>
-        <h3 data-i18n>Библиотека души</h3>
-        <h3 lang="en" data-i18n>Library of the Soul</h3>
-        <p data-i18n>Философия, психология, короткие рассказы и размышления.</p>
-        <p lang="en" data-i18n>Philosophy, psychology, short stories, and reflections.</p>
-      </div>
-      <div class="card">
-        <div class="num">♥</div>
-        <h3 data-i18n>Человеческое тепло</h3>
-        <h3 lang="en" data-i18n>Human Warmth</h3>
-        <p data-i18n>Отношения, доброта, одиночество, поддержка и сострадание.</p>
-        <p lang="en" data-i18n>Relationships, kindness, solitude, support, and compassion.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+  function S(inner, cls){ return '<section'+(cls?' class="'+cls+'"':'')+'><div class="wrap">'+inner+'</div></section>'; }
+  function P(ruT, enT, cls){
+    var out = '';
+    if (ruT != null && ruT !== '') out += '<p'+(cls?' class="'+cls+'"':'')+' data-i18n>'+esc(ruT)+'</p>';
+    if (enT != null && enT !== '') out += '<p'+(cls?' class="'+cls+'"':'')+' lang="en" data-i18n>'+esc(enT)+'</p>';
+    return out;
+  }
+  function D(ruT, enT){ // title/kicker div or h2
+    var out = '';
+    if (ruT != null && ruT !== '') out += '<h2 class="section-title" data-i18n>'+esc(ruT)+'</h2>';
+    if (enT != null && enT !== '') out += '<h2 class="section-title" lang="en" data-i18n>'+esc(enT)+'</h2>';
+    return out;
+  }
 
-<footer class="site">
-  <div data-i18n>Частота 99.1 — маяк для заблудших. Если слышишь нас — оставайся.</div>
-  <div lang="en" data-i18n>Frequency 99.1 — a beacon for the lost. If you hear us — stay.</div>
-  <div class="freq">99.1</div>
-</footer>
-<script src="js/i18n.js"></script>
+  /* index + all sections */
+
+  function cards(items, fields){
+    return (items||[]).map(function(it){
+      var h = '';
+      fields.forEach(function(f){
+        var k = f.key, en = k+'_en';
+        if (f.tag === 'h3'){ if (it[k]) h += '<h3 data-i18n>'+esc(it[k])+'</h3>'; if (it[en]) h += '<h3 lang="en" data-i18n>'+esc(it[en])+'</h3>'; }
+        else { if (it[k]) h += '<p data-i18n>'+esc(it[k])+'</p>'; if (it[en]) h += '<p lang="en" data-i18n>'+esc(it[en])+'</p>'; }
+      });
+      return '<div class="card">'+(it.num?'<div class="num">'+esc(it.num)+'</div>':'')+h+'</div>';
+    }).join('');
+  }
+
+  function storyItems(items){
+    return (items||[]).map(function(it){
+      return '<li>'+
+        '<strong data-i18n>'+esc(it.title)+'</strong>'+
+        '<strong lang="en" data-i18n>'+esc(it.title_en)+'</strong>'+
+        '<span data-i18n>'+esc(it.text)+'</span>'+
+        '<span lang="en" data-i18n>'+esc(it.text_en)+'</span>'+
+      '</li>';
+    }).join('');
+  }
+
+  function textItems(items){
+    return (items||[]).map(function(it){
+      return '<article class="card text-block">'+
+        (it.title?'<h3 data-i18n>'+esc(it.title)+'</h3>':'')+
+        (it.title_en?'<h3 lang="en" data-i18n>'+esc(it.title_en)+'</h3>':'')+
+        P(it.text,it.text_en)+'</article>';
+    }).join('');
+  }
+
+  function postItems(items){
+    return (items||[]).map(function(it){
+      return '<article class="card post-block">'+
+        (it.title?'<h3 data-i18n>'+esc(it.title)+'</h3>':'')+
+        (it.title_en?'<h3 lang="en" data-i18n>'+esc(it.title_en)+'</h3>':'')+
+        P(it.text,it.text_en)+'</article>';
+    }).join('');
+  }
+
+  function buildIndexSection(){
+    var i = state.index;
+    var out = '';
+    // hero
+    out += '<section class="hero">'+
+      '<div class="freq-tag" data-i18n>'+esc(i.hero_freq)+'</div>'+
+      '<div class="freq-tag" lang="en" data-i18n>'+esc(i.hero_freq_en)+'</div>'+
+      '<h1><em data-i18n>'+esc(i.hero_title)+'</em><em lang="en" data-i18n>'+esc(i.hero_title_en)+'</em></h1>'+
+      P(i.hero_lede,i.hero_lede_en,'lede')+
+      '<div class="wave" aria-hidden="true">··· 99.1 ···</div>'+
+      '<nav class="quick">'+
+        '<a class="btn solid" href="stories.html" data-i18n>'+esc(i.btn_stories)+'</a>'+
+        '<a class="btn solid" href="stories.html" lang="en" data-i18n>'+esc(i.btn_stories_en)+'</a>'+
+        '<a class="btn" href="programs.html" data-i18n>'+esc(i.btn_programs)+'</a>'+
+        '<a class="btn" href="programs.html" lang="en" data-i18n>'+esc(i.btn_programs_en)+'</a>'+
+      '</nav></section>';
+    // manifest
+    out += '<section class="manifest"><div class="wrap">'+
+      (i.manifest_kicker?'<div class="kicker" data-i18n>'+esc(i.manifest_kicker)+'</div>':'')+
+      (i.manifest_kicker_en?'<div class="kicker" lang="en" data-i18n>'+esc(i.manifest_kicker_en)+'</div>':'')+
+      D(i.manifest_title,i.manifest_title_en)+
+      P(i.manifest_lead,i.manifest_lead_en)+
+      P(i.manifest_gold1,i.manifest_gold1_en,'gold')+
+      P(i.manifest_gold2,i.manifest_gold2_en,'gold')+
+      (i.manifest_quote?'<blockquote class="quote" data-i18n>'+esc(i.manifest_quote)+'</blockquote>':'')+
+      (i.manifest_quote_en?'<blockquote class="quote" lang="en" data-i18n>'+esc(i.manifest_quote_en)+'</blockquote>':'')+
+      '</div></section>';
+    // columns
+    out += S(
+      (i.columns_kicker?'<div class="kicker" data-i18n>'+esc(i.columns_kicker)+'</div>':'')+
+      (i.columns_kicker_en?'<div class="kicker" lang="en" data-i18n>'+esc(i.columns_kicker_en)+'</div>':'')+
+      D(i.columns_title,i.columns_title_en)+
+      '<div class="grid cols-3">'+cards(i.columns,[{key:'title',tag:'h3'},{key:'text',tag:'p'}])+'</div>'
+    );
+    return out;
+  }
+
+  function buildAbout(id){
+    var a = state.about;
+    var out = '';
+    out += '<section class="hero"><div class="wrap">'+
+      (a.hero_freq?'<div class="freq-tag" data-i18n>'+esc(a.hero_freq)+'</div>':'')+
+      (a.hero_freq_en?'<div class="freq-tag" lang="en" data-i18n>'+esc(a.hero_freq_en)+'</div>':'')+
+      '<h1><em data-i18n>'+esc(a.hero_title)+'</em><em lang="en" data-i18n>'+esc(a.hero_title_en)+'</em></h1>'+
+      P(a.hero_lede,a.hero_lede_en,'lede')+'</div></section>';
+    out += S(
+      (a.intro_kicker?'<div class="kicker" data-i18n>'+esc(a.intro_kicker)+'</div>':'')+
+      (a.intro_kicker_en?'<div class="kicker" lang="en" data-i18n>'+esc(a.intro_kicker_en)+'</div>':'')+
+      D(a.intro_title,a.intro_title_en)+'<div class="lead">'+P(a.intro_p1,a.intro_p1_en)+P(a.intro_p2,a.intro_p2_en)+'</div>'
+    );
+    out += S(
+      (a.columns_kicker?'<div class="kicker" data-i18n>'+esc(a.columns_kicker)+'</div>':'')+
+      (a.columns_kicker_en?'<div class="kicker" lang="en" data-i18n>'+esc(a.columns_kicker_en)+'</div>':'')+
+      D(a.columns_title,a.columns_title_en)+
+      '<div class="grid cols-2">'+cards(a.columns,[{key:'title',tag:'h3'},{key:'text',tag:'p'}])+'</div>'
+    );
+    out += S(
+      (a.serial_kicker?'<div class="kicker" data-i18n>'+esc(a.serial_kicker)+'</div>':'')+
+      (a.serial_kicker_en?'<div class="kicker" lang="en" data-i18n>'+esc(a.serial_kicker_en)+'</div>':'')+
+      D(a.serial_title,a.serial_title_en)+'<div class="lead">'+P(a.serial_lead,a.serial_lead_en)+'</div>'+
+      '<div class="grid cols-3">'+cards(a.serial_chars,[{key:'name',tag:'h3'},{key:'text',tag:'p'}])+'</div>'+
+      (a.serial_quote?'<blockquote class="quote" data-i18n>'+esc(a.serial_quote)+'</blockquote>':'')+
+      (a.serial_quote_en?'<blockquote class="quote" lang="en" data-i18n>'+esc(a.serial_quote_en)+'</blockquote>':'')
+    );
+    return out;
+  }
+
+  function buildPrograms(id){
+    var p = state.programs;
+    var out = '';
+    out += '<section class="hero"><div class="wrap">'+
+      (p.hero_freq?'<div class="freq-tag" data-i18n>'+esc(p.hero_freq)+'</div>':'')+
+      (p.hero_freq_en?'<div class="freq-tag" lang="en" data-i18n>'+esc(p.hero_freq_en)+'</div>':'')+
+      '<h1><em data-i18n>'+esc(p.hero_title)+'</em><em lang="en" data-i18n>'+esc(p.hero_title_en)+'</em></h1>'+
+      P(p.hero_lede,p.hero_lede_en,'lede')+'</div></section>';
+    out += S('<div class="program-grid">'+(p.programs||[]).map(function(pg){
+      var feat = '';
+      (pg.features||[]).forEach(function(f,idx){
+        feat += '<li data-i18n>'+esc(f)+'</li>'+(pg.features_en&&pg.features_en[idx]?'<li lang="en" data-i18n>'+esc(pg.features_en[idx])+'</li>':'');
+      });
+      return '<div class="program"><div class="p-head">'+
+        (pg.pill?'<span class="pill" data-i18n>'+esc(pg.pill)+'</span>':'')+
+        (pg.pill_en?'<span class="pill" lang="en" data-i18n>'+esc(pg.pill_en)+'</span>':'')+
+        '<h2>'+esc(pg.name)+'</h2>'+P(pg.tagline,pg.tagline_en,'tagline')+'</div>'+
+        '<div class="p-body">'+P(pg.body,pg.body_en)+(feat?'<ul>'+feat+'</ul>':'')+'</div>'+
+        '<div class="p-foot">'+
+        (pg.price?'<span class="price" data-i18n>'+esc(pg.price)+'</span>':'')+
+        (pg.price_en?'<span class="price na" lang="en" data-i18n>'+esc(pg.price_en)+'</span>':'')+
+        (pg.call?'<a class="btn" href="contact.html" data-i18n>'+esc(pg.call)+'</a>':'')+
+        (pg.call_en?'<a class="btn" href="contact.html" lang="en" data-i18n>'+esc(pg.call_en)+'</a>':'')+
+        '</div></div>';
+    }).join('')+'</div>');
+    return out;
+  }
+
+  function buildContact(id){
+    var c = state.contact;
+    var out = '';
+    out += '<section class="hero"><div class="wrap">'+
+      (c.hero_freq?'<div class="freq-tag" data-i18n>'+esc(c.hero_freq)+'</div>':'')+
+      (c.hero_freq_en?'<div class="freq-tag" lang="en" data-i18n>'+esc(c.hero_freq_en)+'</div>':'')+
+      '<h1><em data-i18n>'+esc(c.hero_title)+'</em><em lang="en" data-i18n>'+esc(c.hero_title_en)+'</em></h1>'+
+      P(c.hero_lede,c.hero_lede_en,'lede')+'</div></section>';
+    out += S(
+      '<div class="grid cols-2">'+
+      '<div class="card"><h3 data-i18n>'+esc(c.card1_title)+'</h3><h3 lang="en" data-i18n>'+esc(c.card1_title_en)+'</h3>'+P(c.card1_text,c.card1_text_en)+
+        (c.card1_email?'<p data-i18n>Email: <a href="mailto:'+esc(c.card1_email)+'">'+esc(c.card1_email)+'</a></p>':'')+'</div>'+
+      '<div class="card"><h3 data-i18n>'+esc(c.card2_title)+'</h3><h3 lang="en" data-i18n>'+esc(c.card2_title_en)+'</h3>'+P(c.card2_text,c.card2_text_en)+
+        (c.card2_email?'<p data-i18n>Email: <a href="mailto:'+esc(c.card2_email)+'">'+esc(c.card2_email)+'</a></p>':'')+'</div>'+
+      '</div>'+
+      (c.form_kicker?'<div class="kicker" style="margin-top:46px" data-i18n>'+esc(c.form_kicker)+'</div>':'')+
+      (c.form_kicker_en?'<div class="kicker" style="margin-top:46px" lang="en" data-i18n>'+esc(c.form_kicker_en)+'</div>':'')+
+      '<form class="card" style="margin-top:14px;max-width:640px"><div style="display:grid;gap:14px">'+
+      '<div><label data-i18n>'+esc(c.form_name)+'</label><label lang="en" data-i18n>'+esc(c.form_name_en)+'</label><br><input type="text" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px"></div>'+
+      '<div><label>Email</label><br><input type="email" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px"></div>'+
+      '<div><label data-i18n>'+esc(c.form_msg)+'</label><label lang="en" data-i18n>'+esc(c.form_msg_en)+'</label><br><textarea rows="5" style="width:100%;padding:10px;margin-top:6px;background:#202832;border:1px solid var(--line);color:var(--ivory);border-radius:6px"></textarea></div>'+
+      '<div><button class="btn solid">'+esc(c.form_btn)+'</button></div>'+
+      '<p>'+esc(c.form_note)+'</p>'+
+      '</div></form>'
+    );
+    return out;
+  }
+
+  function buildStack(id, key, singular){
+    var list = state[key]||[];
+    var cls = key==='stories' ? 'story-list' : 'grid cols-2';
+    var items = key==='stories' ? storyItems(list) : (key==='texts'?textItems(list):postItems(list));
+    var lbl = {stories:['Истории','Stories'],texts:['Демо текстов','Demo texts'],posts:['Демо постов','Demo posts']}[key];
+    return '<section class="hero"><div class="wrap">'+
+      '<div class="freq-tag" data-i18n>'+lbl[0]+'</div><div class="freq-tag" lang="en" data-i18n>'+lbl[1]+'</div>'+
+      '</div></section>'+
+      S('<div class="'+cls+'">'+items+'</div>');
+  }
+
+  function demoState(){
+    var s = state.texts.length? state.texts : [{title:'Пример текста',title_en:'Sample text',text:'Содержимое текста.',text_en:'Text content.'}];
+    var p = state.posts.length? state.posts : [{title:'Пример поста',title_en:'Sample post',text:'Содержимое поста.',text_en:'Post content.'}];
+    state.texts = s; state.posts = p;
+  }
+
+  function markup(){
+    var out = '';
+    // index + stories combined on the same page (hero + manifest + columns + stories)
+    out += buildIndexSection();
+    out += '<div class="demo-sections">';
+    out += '<div class="sec-title" data-i18n>Раздел: О проекте</div><div class="sec-title" lang="en" data-i18n>Section: About</div>';
+    out += buildAbout();
+    out += '<hr class="divider">';
+    out += '<div class="sec-title" data-i18n>Раздел: Программы</div><div class="sec-title" lang="en" data-i18n>Section: Programs</div>';
+    out += buildPrograms();
+    out += '<hr class="divider">';
+    out += '<div class="sec-title" data-i18n>Раздел: Контакты</div><div class="sec-title" lang="en" data-i18n>Section: Contact</div>';
+    out += buildContact();
+    out += '<hr class="divider">';
+    out += '<div class="sec-title" data-i18n>Раздел: Истории</div><div class="sec-title" lang="en" data-i18n>Section: Stories</div>';
+    out += buildStack('','stories','');
+    out += '<hr class="divider">';
+    out += '<div class="sec-title" data-i18n>Раздел: Тексты</div><div class="sec-title" lang="en" data-i18n>Section: Texts</div>';
+    out += buildStack('','texts','');
+    out += '<hr class="divider">';
+    out += '<div class="sec-title" data-i18n>Раздел: Посты</div><div class="sec-title" lang="en" data-i18n>Section: Posts</div>';
+    out += buildStack('','posts','');
+    out += '</div>';
+    return out;
+  }
+
+  function normalize(){
+    if(!state.stories) state.stories=[];
+    if(!state.texts) state.texts=[];
+    if(!state.posts) state.posts=[];
+    if(!state.index) state.index={};
+    if(!state.about) state.about={};
+    if(!state.programs) state.programs={};
+    if(!state.contact) state.contact={};
+    if(!state.index.columns) state.index.columns=[];
+    if(!state.about.columns) state.about.columns=[];
+    if(!state.about.serial_chars) state.about.serial_chars=[];
+    if(!state.programs.programs) state.programs.programs=[];
+    if(!state.index.hero_freq) state.index.hero_freq='Частота 99.1';
+    if(!state.index.hero_title) state.index.hero_title='Маяк для заблудших';
+    if(!state.about.hero_title) state.about.hero_title='О проекте';
+    if(!state.programs.hero_title) state.programs.hero_title='Программы';
+    if(!state.contact.hero_title) state.contact.hero_title='Контакты';
+  }
+
+  var LANG='ru';
+  var state=DATA;
+
+  function applyLang(){
+    document.documentElement.lang = LANG;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var isEn = el.getAttribute&&el.getAttribute('lang')==='en';
+      var show = LANG==='en'? isEn : !isEn;
+      el.classList.toggle('hidden', !show);
+    });
+    document.querySelectorAll('.lang-switch button[data-lang]').forEach(function(b){
+      var on = b.getAttribute('data-lang')===LANG;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', on?'true':'false');
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('[data-lang]'); if(!b) return;
+    LANG = b.getAttribute('data-lang')==='en'?'en':'ru';
+    applyLang();
+  });
+
+  function render(){
+    normalize(); demoState();
+    document.getElementById('root').innerHTML = markup();
+    document.getElementById('siteFoot').innerHTML =
+      (state.footer_text?'<div data-i18n>'+esc(state.footer_text)+'</div>':'')+
+      (state.footer_text_en?'<div lang="en" data-i18n>'+esc(state.footer_text_en)+'</div>':'')+
+      '<div class="freq">99.1</div>';
+    applyLang();
+  }
+
+  try{
+    var stored = localStorage.getItem('chastota991_lang');
+    if(stored==='en') LANG='en';
+  }catch(e){}
+
+  fetch('data.json').then(function(r){
+    if(!r.ok) throw new Error('http '+r.status);
+    return r.json();
+  }).then(function(d){
+    state=d; render();
+  }).catch(function(){
+    render(); // fallback to embedded DATA
+  });
+
+  normalize(); render();
+})();
+</script>
 </body>
 </html>
