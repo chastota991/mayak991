@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Панель управления — Частота 99.1</title>
+<style>
+:root{--night:#101D2B;--graphite:#202832;--gold:#C5A36A;--ivory:#EEE8DC;--ivory-dim:#cfc9bd;--line:rgba(197,163,106,.25);--red:#c15757;--green:#5ca06a;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;background:var(--night);color:var(--ivory);line-height:1.55;padding:24px}
+.wrap{max-width:1040px;margin:0 auto}
+h1{font-family:Georgia,serif;font-weight:400;color:var(--gold);margin-bottom:4px}
+.sub{color:var(--ivory-dim);font-size:.95rem;margin-bottom:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px;position:sticky;top:0;background:var(--night);padding:8px 0;z-index:5}
+.tab{border:1px solid var(--line);background:transparent;color:var(--ivory-dim);padding:8px 14px;border-radius:20px;cursor:pointer;font-size:.9rem;transition:.15s}
+.tab:hover{color:var(--ivory);border-color:var(--gold)}
+.tab.active{background:var(--gold);color:var(--night);border-color:var(--gold);font-weight:600}
+.cards{display:grid;gap:18px;grid-template-columns:1fr}
+.card{background:linear-gradient(180deg,rgba(32,40,50,.55),rgba(32,40,50,.25));border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{font-family:Georgia,serif;font-weight:400;color:var(--ivory);font-size:1.25rem;margin-bottom:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.card h3{font-family:Georgia,serif;font-weight:400;color:var(--gold);font-size:1rem;margin:16px 0 6px}
+label{display:block;font-size:.8rem;letter-spacing:.04em;color:var(--gold);margin:10px 0 4px}
+input[type=text],textarea{width:100%;background:rgba(16,29,43,.7);border:1px solid var(--line);color:var(--ivory);padding:9px 11px;border-radius:6px;font-size:.95rem;font-family:inherit}
+textarea{min-height:64px;resize:vertical;white-space:pre-wrap}
+textarea.lg{min-height:130px}
+.group{border:1px dashed var(--line);border-radius:8px;padding:12px;margin:10px 0}
+.group[draggable="true"]{cursor:grab}
+.group.dragging{opacity:.5;border-color:var(--gold);border-style:solid;cursor:grabbing}
+.group-title{font-size:.78rem;letter-spacing:.05em;color:var(--gold);text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.drag-title{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.drag-handle{color:var(--gold);cursor:grab;font-size:1.1rem;line-height:1;user-select:none}
+.group.dragging .drag-handle,.group[draggable="true"] .drag-handle{cursor:grabbing}
+.btn-bar{display:inline-flex;gap:6px;flex-wrap:wrap}
+.btn.small{padding:4px 9px;font-size:.8rem}
+.drag-hint{font-size:.78rem;color:var(--ivory-dim);margin:2px 0 10px;font-style:italic}
+.bar{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:7px 14px;border-radius:6px;cursor:pointer;font-size:.9rem;transition:.15s}
+.btn:hover{background:var(--gold);color:var(--night)}
+.btn.green{background:var(--gold);color:var(--night);font-weight:600}
+.btn.remove{color:var(--red);border-color:var(--red)}
+.btn.remove:hover{background:var(--red);color:var(--night)}
+.item{border:1px solid var(--line);border-radius:8px;padding:12px;margin-bottom:10px;background:rgba(16,29,43,.35)}
+.item .t{font-family:Georgia,serif;color:var(--ivory);margin-bottom:3px}
+.item .d{color:var(--ivory-dim);font-size:.9rem}
+.publish-top{margin-bottom:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.btn.big{border:2px solid var(--gold);padding:13px 26px;font-size:1.05rem}
+#log{background:rgba(16,29,43,.8);border:1px solid var(--line);border-radius:8px;padding:12px;font-family:Consolas,monospace;font-size:.8rem;white-space:pre-wrap;color:var(--ivory-dim);min-height:60px;max-height:200px;overflow:auto}
+.status{color:var(--gold)}
+a.top{color:var(--gold)}
+.hint{font-size:.85rem;color:var(--ivory-dim);margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Панель управления — Частота 99.1</h1>
+  <div class="sub">Редактируйте все страницы сайта (главная, о проекте, программы, контакты, истории, тексты, посты). Нажмите <strong>«Сохранить и опубликовать»</strong> — изменения появятся на сайте <a class="top" href="https://chastota991.github.io/mayak991/" target="_blank" rel="noopener">chastota991.github.io/mayak991/</a></div>
+
+  <div class="publish-top">
+    <button class="btn big green" id="publishBtn">Сохранить и опубликовать</button>
+    <span id="pubState" class="status"></span>
+  </div>
+  <div id="log" style="white-space:pre-wrap">Готов к работе.</div>
+  <p style="height:12px"></p>
+
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="index">Главная</button>
+    <button class="tab" data-tab="about">О проекте</button>
+    <button class="tab" data-tab="programs">Программы</button>
+    <button class="tab" data-tab="contact">Контакты</button>
+    <button class="tab" data-tab="stories">Истории</button>
+    <button class="tab" data-tab="texts">Тексты</button>
+    <button class="tab" data-tab="posts">Посты</button>
+    <button class="tab" data-tab="footer">Подвал</button>
+  </div>
+
+  <div id="panels"></div>
+</div>
+
+<script>
+(function(){
+  var state = {};
+  var DEP = "text"; /* default field kind */
+
+  function $(id){ return document.getElementById(id); }
+
+  /* ---------- helpers ---------- */
+
+  function panel(obj, fields){
+    var el = document.createElement("div");
+    el.style.display = "none";
+    fields.forEach(function(f){
+      var h = document.createElement("h3");
+      h.textContent = f.title;
+      el.appendChild(h);
+      (f.fields||[]).forEach(function(fd){
+        var lab = document.createElement("label");
+        lab.textContent = fd.label;
+        var inp = fd.kind === "textArea" ? document.createElement("textarea") : document.createElement("input");
+        if (inp.tagName === "INPUT") inp.type = "text";
+        if (fd.lg) inp.classList.add("lg");
+        inp.value = obj[fd.key] != null ? obj[fd.key] : (fd.def || "");
+        inp.addEventListener("input", function(){ obj[fd.key] = inp.value; });
+        el.appendChild(lab); el.appendChild(inp);
+      });
+    });
+    return el;
+  }
+
+  function listEditor(host, arr, makeFields, addLabel){
+    var dragIndex = null;
+
+    function move(from, to){
+      if (to < 0 || to >= (arr.length)) return;
+      var it = arr.splice(from,1)[0];
+      arr.splice(to,0,it);
+      render();
+    }
+
+    function render(){
+      host.innerHTML = "";
+      (arr||[]).forEach(function(it, i){
+        var g = document.createElement("div");
+        g.className = "group";
+        g.draggable = true;
+        g.setAttribute("data-index", i);
+
+        var tt = document.createElement("div");
+        tt.className = "group-title";
+        var left = document.createElement("span");
+        left.className = "drag-title";
+        var handle = document.createElement("span");
+        handle.className = "drag-handle"; handle.textContent = "⠿";
+        handle.setAttribute("title", "Перетащите, чтобы изменить порядок");
+        var name = document.createElement("span");
+        name.textContent = makeFields(it,i).name || ("Элемент " + (i+1));
+        left.appendChild(handle); left.appendChild(name);
+        tt.appendChild(left);
+
+        var btnBar = document.createElement("span");
+        btnBar.className = "btn-bar";
+        var up = document.createElement("button");
+        up.type = "button"; up.className = "btn small"; up.textContent = "↑"; up.title = "Переместить вверх";
+        up.addEventListener("click", function(){ move(i, i-1); });
+        var dn = document.createElement("button");
+        dn.type = "button"; dn.className = "btn small"; dn.textContent = "↓"; dn.title = "Переместить вниз";
+        dn.addEventListener("click", function(){ move(i, i+1); });
+        var rm = document.createElement("button");
+        rm.className = "btn remove small"; rm.textContent = "Удалить";
+        rm.addEventListener("click", function(){ arr.splice(i,1); render(); });
+        btnBar.appendChild(up); btnBar.appendChild(dn); btnBar.appendChild(rm);
+        tt.appendChild(btnBar);
+        g.appendChild(tt);
+
+        /* drag & drop */
+        g.addEventListener("dragstart", function(ev){ dragIndex = i; g.classList.add("dragging"); ev.dataTransfer.effectAllowed = "move"; try{ ev.dataTransfer.setData("text/plain", String(i)); }catch(e){} });
+        g.addEventListener("dragend", function(){ g.classList.remove("dragging"); host.querySelectorAll(".drop-target").forEach(function(x){ x.classList.remove("drop-target"); }); });
+        g.addEventListener("dragover", function(ev){ ev.preventDefault(); ev.dataTransfer.dropEffect = "move"; });
+        g.addEventListener("drop", function(ev){
+          ev.preventDefault();
+          var from = dragIndex;
+          if (from == null) { try{ from = parseInt(ev.dataTransfer.getData("text/plain"),10); }catch(e){} }
+          if (from == null || isNaN(from)) return;
+          var to = i;
+          if (from === to) return;
+          move(from, to);
+        });
+
+        makeFields(it,i).inputs.forEach(function(fd){
+          if (fd.kind === "image"){ g.appendChild(imageField(it, fd.key, fd.label)); return; }
+          var lab = document.createElement("label");
+          lab.textContent = fd.label;
+          var inp = fd.kind === "textArea" ? document.createElement("textarea") : document.createElement("input");
+          if (inp.tagName === "INPUT") inp.type = "text";
+          if (fd.lg) inp.classList.add("lg");
+          inp.value = fd.get();
+          inp.addEventListener("input", function(){ fd.set(inp.value); if (fd.after) fd.after(); });
+          g.appendChild(lab); g.appendChild(inp);
+        });
+        host.appendChild(g);
+      });
+      if ((arr||[]).length){
+        var hint = document.createElement("div");
+        hint.className = "drag-hint";
+        hint.textContent = "Перетащите карточку за «⠿» или используйте кнопки ↑/↓, чтобы изменить порядок.";
+        host.appendChild(hint);
+      }
+      var add = document.createElement("button");
+      add.className = "btn"; add.textContent = "+ " + addLabel;
+      add.addEventListener("click", function(){ (arr||(arr=[])).push(makeFields(null).blank()); render(); });
+      host.appendChild(add);
+    }
+    render();
+    return { render: render };
+  }
+
+  function makeBg(){ return function(){ /* placeholder */ }; }
+
+  /* Возвращает DOM-узел: поле URL фото + кнопка загрузки файла, пишет в obj[key]. */
+  function imageField(obj, key, label){
+    var box = document.createElement("div");
+    var lab = document.createElement("label"); lab.textContent = label || "Фото";
+    var row = document.createElement("div");
+    row.style.display = "flex"; row.style.gap = "8px"; row.style.alignItems = "center";
+    var inp = document.createElement("input"); inp.type = "text";
+    inp.placeholder = "URL картинки или загрузите файл";
+    inp.value = obj[key] || "";
+    inp.style.flex = "1";
+    inp.addEventListener("input", function(){ obj[key] = inp.value; });
+    var f = document.createElement("input"); f.type = "file"; f.accept = "image/*";
+    f.style.display = "none";
+    var up = document.createElement("button"); up.type = "button"; up.className = "btn";
+    up.textContent = "Загрузить";
+    up.addEventListener("click", function(){ f.click(); });
+    f.addEventListener("change", function(){
+      var file = f.files && f.files[0]; if (!file) return;
+      var fd = new FormData(); fd.append("file", file);
+      log("Загрузка «" + file.name + "»…");
+      fetch("/api/upload", { method: "POST", body: fd }).then(function(r){ return r.json(); }).then(function(d){
+        if (d.ok){
+          inp.value = d.url; obj[key] = d.url;
+          log("Загружено: " + d.url);
+        } else {
+          log("Ошибка загрузки: " + (d.error || "неизвестно"));
+        }
+      }).catch(function(e){ log("Ошибка сети при загрузке: " + e); });
+    });
+    row.appendChild(inp); row.appendChild(up); row.appendChild(f);
+    box.appendChild(lab); box.appendChild(row);
+    var hint = document.createElement("div"); hint.className = "hint";
+    hint.textContent = "Ссылка (http… или images/…) или загрузка с диска.";
+    box.appendChild(hint);
+    return box;
+  }
+
+  /* ---------- build panels ---------- */
+
+  function buildIndexPanel(){
+    var o = state.index;
+    var holder = document.createElement("div");
+    holder.appendChild(panel(o, [
+      { title:"Шапка и мета", fields:[
+        {label:"Заголовок окна (title)", key:"title", def:"Частота 99.1"},
+        {label:"Мета-описание (meta description)", key:"meta_desc", kind:"textArea"},
+        {label:"Плашка RU", key:"hero_freq", def:"Частота 99.1"},
+        {label:"Плашка EN", key:"hero_freq_en"},
+        {label:"Заголовок RU", key:"hero_title"},
+        {label:"Заголовок EN", key:"hero_title_en"},
+        {label:"Подзаголовок RU", key:"hero_lede", kind:"textArea"},
+        {label:"Подзаголовок EN", key:"hero_lede_en", kind:"textArea"}
+      ]},
+      { title:"Кнопки", fields:[
+        {label:"Кнопка «Истории» RU", key:"btn_stories"},
+        {label:"Кнопка «Истории» EN", key:"btn_stories_en"},
+        {label:"Кнопка «Программы» RU", key:"btn_programs"},
+        {label:"Кнопка «Программы» EN", key:"btn_programs_en"}
+      ]},
+      { title:"Манифест", fields:[
+        {label:"Плашка RU", key:"manifest_kicker"},
+        {label:"Плашка EN", key:"manifest_kicker_en"},
+        {label:"Заголовок RU", key:"manifest_title"},
+        {label:"Заголовок EN", key:"manifest_title_en"},
+        {label:"Вступление RU", key:"manifest_lead", kind:"textArea", lg:true},
+        {label:"Вступление EN", key:"manifest_lead_en", kind:"textArea", lg:true},
+        {label:"Золотая фраза 1 RU", key:"manifest_gold1"},
+        {label:"Золотая фраза 1 EN", key:"manifest_gold1_en"},
+        {label:"Золотая фраза 2 RU", key:"manifest_gold2"},
+        {label:"Золотая фраза 2 EN", key:"manifest_gold2_en"},
+        {label:"Цитата RU", key:"manifest_quote", kind:"textArea"},
+        {label:"Цитата EN", key:"manifest_quote_en", kind:"textArea"}
+      ]},
+      { title:"Рубрики (колонки)", fields:[
+        {label:"Плашка RU", key:"columns_kicker"},
+        {label:"Плашка EN", key:"columns_kicker_en"},
+        {label:"Заголовок RU", key:"columns_title"},
+        {label:"Заголовок EN", key:"columns_title_en"}
+      ]}
+    ]));
+    holder.appendChild(imageField(o, "hero_image", "Фото на главном экране (hero)"));
+    var colsHost = document.createElement("div");
+    holder.appendChild(colsHost);
+    listEditor(colsHost, o.columns, function(it){
+      it = it || {};
+      return {
+        name: it.title || "Колонка",
+        inputs: [
+          {label:"Фото", key:"image", kind:"image"},
+          {label:"Номер", key:"num", get:function(){return it.num||"";}, set:function(v){it.num=v;}},
+          {label:"Заголовок RU", key:"title", get:function(){return it.title||"";}, set:function(v){it.title=v;}},
+          {label:"Заголовок EN", key:"title_en", get:function(){return it.title_en||"";}, set:function(v){it.title_en=v;}},
+          {label:"Текст RU", key:"text", kind:"textArea", get:function(){return it.text||"";}, set:function(v){it.text=v;}},
+          {label:"Текст EN", key:"text_en", kind:"textArea", get:function(){return it.text_en||"";}, set:function(v){it.text_en=v;}}
+        ],
+        blank: function(){ return {image:"",num:"",title:"",title_en:"",text:"",text_en:""}; }
+      };
+    }, "Добавить колонку");
+    return holder;
+  }
+
+  function buildAboutPanel(){
+    var o = state.about;
+    var holder = document.createElement("div");
+    holder.appendChild(panel(o, [
+      { title:"Шапка", fields:[
+        {label:"Заголовок окна", key:"title", def:"О проекте"},
+        {label:"Мета-описание", key:"meta_desc", kind:"textArea"},
+        {label:"Плашка RU", key:"hero_freq"},
+        {label:"Плашка EN", key:"hero_freq_en"},
+        {label:"Заголовок RU", key:"hero_title"},
+        {label:"Заголовок EN", key:"hero_title_en"},
+        {label:"Подзаголовок RU", key:"hero_lede"},
+        {label:"Подзаголовок EN", key:"hero_lede_en"}
+      ]},
+      { title:"Вступление", fields:[
+        {label:"Плашка RU", key:"intro_kicker"},
+        {label:"Плашка EN", key:"intro_kicker_en"},
+        {label:"Заголовок RU", key:"intro_title"},
+        {label:"Заголовок EN", key:"intro_title_en"},
+        {label:"Абзац 1 RU", key:"intro_p1", kind:"textArea", lg:true},
+        {label:"Абзац 1 EN", key:"intro_p1_en", kind:"textArea", lg:true},
+        {label:"Абзац 2 RU", key:"intro_p2", kind:"textArea", lg:true},
+        {label:"Абзац 2 EN", key:"intro_p2_en", kind:"textArea", lg:true}
+      ]},
+      { title:"Рубрики", fields:[
+        {label:"Плашка RU", key:"columns_kicker"},
+        {label:"Плашка EN", key:"columns_kicker_en"},
+        {label:"Заголовок RU", key:"columns_title"},
+        {label:"Заголовок EN", key:"columns_title_en"}
+      ]},
+      { title:"Литературный сериал", fields:[
+        {label:"Плашка RU", key:"serial_kicker"},
+        {label:"Плашка EN", key:"serial_kicker_en"},
+        {label:"Заголовок RU", key:"serial_title"},
+        {label:"Заголовок EN", key:"serial_title_en"},
+        {label:"Текст RU", key:"serial_lead", kind:"textArea", lg:true},
+        {label:"Текст EN", key:"serial_lead_en", kind:"textArea", lg:true},
+        {label:"Цитата RU", key:"serial_quote", kind:"textArea"},
+        {label:"Цитата EN", key:"serial_quote_en", kind:"textArea"}
+      ]}
+    ]));
+    holder.appendChild(imageField(o, "hero_image", "Фото в шапке (hero)"));
+    var colsHost = document.createElement("div");
+    var colsLabel = document.createElement("h3"); colsLabel.textContent = "Рубрики (колонки)";
+    holder.appendChild(colsLabel);
+    holder.appendChild(colsHost);
+    listEditor(colsHost, o.columns, function(it){
+      it = it || {};
+      return {
+        name: it.title || "Колонка",
+        inputs: [
+          {label:"Фото", key:"image", kind:"image"},
+          {label:"Номер", key:"num", get:function(){return it.num||"";}, set:function(v){it.num=v;}},
+          {label:"Заголовок RU", key:"title", get:function(){return it.title||"";}, set:function(v){it.title=v;}},
+          {label:"Заголовок EN", key:"title_en", get:function(){return it.title_en||"";}, set:function(v){it.title_en=v;}},
+          {label:"Текст RU", key:"text", kind:"textArea", get:function(){return it.text||"";}, set:function(v){it.text=v;}},
+          {label:"Текст EN", key:"text_en", kind:"textArea", get:function(){return it.text_en||"";}, set:function(v){it.text_en=v;}}
+        ],
+        blank: function(){ return {image:"",num:"",title:"",title_en:"",text:"",text_en:""}; }
+      };
+    }, "Добавить колонку");
+
+    var charsHost = document.createElement("div");
+    var charsLabel = document.createElement("h3"); charsLabel.textContent = "Персонажи сериала";
+    holder.appendChild(charsLabel);
+    holder.appendChild(charsHost);
+    listEditor(charsHost, o.serial_chars, function(it){
+      it = it || {};
+      return {
+        name: it.name || "Персонаж",
+        inputs: [
+          {label:"Фото", key:"image", kind:"image"},
+          {label:"Имя RU", key:"name", get:function(){return it.name||"";}, set:function(v){it.name=v;}},
+          {label:"Имя EN", key:"name_en", get:function(){return it.name_en||"";}, set:function(v){it.name_en=v;}},
+          {label:"Описание RU", key:"text", kind:"textArea", get:function(){return it.text||"";}, set:function(v){it.text=v;}},
+          {label:"Описание EN", key:"text_en", kind:"textArea", get:function(){return it.text_en||"";}, set:function(v){it.text_en=v;}}
+        ],
+        blank: function(){ return {image:"",name:"",name_en:"",text:"",text_en:""}; }
+      };
+    }, "Добавить персонажа");
+    return holder;
+  }
+
+  function buildProgramsPanel(){
+    var o = state.programs;
+    var holder = document.createElement("div");
+    holder.appendChild(panel(o, [
+      { title:"Шапка", fields:[
+        {label:"Заголовок окна", key:"title", def:"Программы"},
+        {label:"Мета-описание", key:"meta_desc", kind:"textArea"},
+        {label:"Плашка RU", key:"hero_freq"},
+        {label:"Плашка EN", key:"hero_freq_en"},
+        {label:"Заголовок RU", key:"hero_title"},
+        {label:"Заголовок EN", key:"hero_title_en"},
+        {label:"Подзаголовок RU", key:"hero_lede", kind:"textArea"},
+        {label:"Подзаголовок EN", key:"hero_lede_en", kind:"textArea"}
+      ]}
+    ]));
+    holder.appendChild(imageField(o, "hero_image", "Фото в шапке (hero)"));
+    var progsHost = document.createElement("div");
+    var progsLabel = document.createElement("h3"); progsLabel.textContent = "Программы";
+    holder.appendChild(progsLabel);
+    holder.appendChild(progsHost);
+    listEditor(progsHost, o.programs, function(it){
+      it = it || {};
+      return {
+        name: it.name || "Программа",
+        inputs: [
+          {label:"Фото", key:"image", kind:"image"},
+          {label:"Плашка RU", key:"pill", get:function(){return it.pill||"";}, set:function(v){it.pill=v;}},
+          {label:"Плашка EN", key:"pill_en", get:function(){return it.pill_en||"";}, set:function(v){it.pill_en=v;}},
+          {label:"Название", key:"name", get:function(){return it.name||"";}, set:function(v){it.name=v;}},
+          {label:"Слоган RU", key:"tagline", get:function(){return it.tagline||"";}, set:function(v){it.tagline=v;}},
+          {label:"Слоган EN", key:"tagline_en", get:function(){return it.tagline_en||"";}, set:function(v){it.tagline_en=v;}},
+          {label:"Описание RU", key:"body", kind:"textArea", get:function(){return it.body||"";}, set:function(v){it.body=v;}},
+          {label:"Описание EN", key:"body_en", kind:"textArea", get:function(){return it.body_en||"";}, set:function(v){it.body_en=v;}},
+          {label:"Цена RU", key:"price", get:function(){return it.price||"";}, set:function(v){it.price=v;}},
+          {label:"Цена EN", key:"price_en", get:function(){return it.price_en||"";}, set:function(v){it.price_en=v;}},
+          {label:"Кнопка RU", key:"call", get:function(){return it.call||"";}, set:function(v){it.call=v;}},
+          {label:"Кнопка EN", key:"call_en", get:function(){return it.call_en||"";}, set:function(v){it.call_en=v;}}
+        ],
+        blank: function(){ return {image:"",pill:"",pill_en:"",name:"",tagline:"",tagline_en:"",body:"",body_en:"",price:"",price_en:"",call:"",call_en:"",features:[],features_en:[]}; }
+      };
+    }, "Добавить программу");
+    return holder;
+  }
+
+  /* ---------- tabs ---------- */
+
+  var tabs =
+    { index: buildIndexPanel
+    , about: buildAboutPanel
+    , programs: buildProgramsPanel
+    , contact: buildContactPanel
+    , stories: function(){ return listPanel("stories", "Истории", ["Заголовок RU","title","Заголовок EN","title_en","Сокращённый текст RU","text","Сокращённый текст EN","text_en","Полный текст RU","text_full","Полный текст EN","text_full_en"], "Добавить историю"); }
+    , texts:   function(){ return listPanel("texts",   "Тексты",   ["Заголовок RU","title","Заголовок EN","title_en","Текст RU","text","Текст EN","text_en"], "Добавить текст"); }
+    , posts:   function(){ return listPanel("posts",   "Посты",    ["Заголовок RU","title","Заголовок EN","title_en","Текст RU","text","Текст EN","text_en"], "Добавить пост"); }
+    , footer:  function(){ return buildFooterPanel(); }
+    };
+  var panelsEl = $("panels");
+  var built = {};
+
+  function show(name){
+    if (!built[name]){
+      var el = tabs[name]();
+      panelsEl.appendChild(el);
+      built[name] = el;
+    }
+    Object.keys(built).forEach(function(k){ built[k].style.display = "none"; });
+    built[name].style.display = "block";
+  }
+
+  $("tabs").addEventListener("click", function(e){
+    var t = e.target.closest(".tab"); if (!t) return;
+    document.querySelectorAll(".tab").forEach(function(x){ x.classList.remove("active"); });
+    t.classList.add("active");
+    show(t.getAttribute("data-tab"));
+  });
+
+  function listPanel(key, title, f, addLabel){
+    var holder = document.createElement("div");
+    var host = document.createElement("div");
+    holder.appendChild(host);
+    listEditor(host, state[key], function(it){
+      it = it || {};
+      var inputs = [{label:"Фото", key:"image", kind:"image"}];
+      for (var k=0;k<f.length;k+=2){
+        (function(label, fkey){
+          var isText = fkey === "title" || fkey === "title_en";
+          inputs.push({label:label, key:fkey, kind: isText ? "text" : "textArea", get:function(){return it[fkey]||"";}, set:function(v){it[fkey]=v;}});
+        })(f[k], f[k+1]);
+      }
+      return { name: it.title || title + " " + (1+1), inputs: inputs, blank:function(){ var o={image:""}; for(var k=1;k<f.length;k+=2){o[f[k]]="";} return o; } };
+    }, addLabel);
+    return holder;
+  }
+
+  function buildContactPanel(){
+    var o = state.contact;
+    var holder = document.createElement("div");
+    holder.appendChild(panel(o, [
+      { title:"Шапка", fields:[
+        {label:"Заголовок окна", key:"title", def:"Контакты"},
+        {label:"Мета-описание", key:"meta_desc", kind:"textArea"},
+        {label:"Плашка RU", key:"hero_freq"},
+        {label:"Плашка EN", key:"hero_freq_en"},
+        {label:"Заголовок RU", key:"hero_title"},
+        {label:"Заголовок EN", key:"hero_title_en"},
+        {label:"Подзаголовок RU", key:"hero_lede"},
+        {label:"Подзаголовок EN", key:"hero_lede_en"}
+      ]},
+      { title:"Карточка 1 (Программы)", fields:[
+        {label:"Заголовок RU", key:"card1_title"},
+        {label:"Заголовок EN", key:"card1_title_en"},
+        {label:"Текст RU", key:"card1_text", kind:"textArea"},
+        {label:"Текст EN", key:"card1_text_en", kind:"textArea"},
+        {label:"Email", key:"card1_email"}
+      ]},
+      { title:"Карточка 2 (Проект)", fields:[
+        {label:"Заголовок RU", key:"card2_title"},
+        {label:"Заголовок EN", key:"card2_title_en"},
+        {label:"Текст RU", key:"card2_text", kind:"textArea"},
+        {label:"Текст EN", key:"card2_text_en", kind:"textArea"},
+        {label:"Email", key:"card2_email"}
+      ]},
+      { title:"Форма", fields:[
+        {label:"Плашка RU", key:"form_kicker"},
+        {label:"Плашка EN", key:"form_kicker_en"},
+        {label:"Метка имени RU", key:"form_name"},
+        {label:"Метка имени EN", key:"form_name_en"},
+        {label:"Метка email", key:"form_email"},
+        {label:"Метка сообщения RU", key:"form_msg"},
+        {label:"Метка сообщения EN", key:"form_msg_en"},
+        {label:"Кнопка RU", key:"form_btn"},
+        {label:"Кнопка EN", key:"form_btn_en"},
+        {label:"Подтверждение RU", key:"form_note", kind:"textArea"},
+        {label:"Подтверждение EN", key:"form_note_en", kind:"textArea"}
+      ]}
+    ]));
+    holder.appendChild(imageField(o, "hero_image", "Фото в шапке (hero)"));
+    return holder;
+  }
+
+  function buildFooterPanel(){
+    var holder = document.createElement("div");
+    var o = state;
+    var g = document.createElement("div");
+    g.className = "group";
+    var tt = document.createElement("div"); tt.className="group-title"; tt.textContent="Текст подвала";
+    g.appendChild(tt);
+    ["footer_text","footer_text_en"].forEach(function(key){
+      var lab = document.createElement("label"); lab.textContent = key === "footer_text" ? "Текст RU" : "Текст EN";
+      var inp = document.createElement("textarea"); inp.classList.add("lg");
+      inp.value = o[key] || "";
+      inp.addEventListener("input", function(){ o[key] = inp.value; });
+      g.appendChild(lab); g.appendChild(inp);
+    });
+    holder.appendChild(g);
+    return holder;
+  }
+
+  /* ---------- publish ---------- */
+
+  function log(msg){ var el=$("log"); el.textContent += (el.textContent ? "\n" : "") + msg; el.scrollTop = el.scrollHeight; }
+
+  $("publishBtn").addEventListener("click", function(){
+    var btn = $("publishBtn"); btn.disabled = true; btn.textContent = "Публикация…";
+    $("pubState").textContent = "Сохранение и отправка на GitHub…";
+    log("Отправка изменений…");
+    fetch("/api/publish", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(state)
+    }).then(function(r){ return r.json(); }).then(function(d){
+      if (d.ok){
+        $("pubState").textContent = "Готово! Сайт обновится через ~1–2 минуты.";
+        log("Опубликовано:\n" + (d.output||""));
+      } else {
+        $("pubState").textContent = "Ошибка публикации.";
+        log("Ошибка: " + (d.error||""));
+      }
+    }).catch(function(e){
+      $("pubState").textContent = "Ошибка. Убедитесь, что сервер запущен (server.js).";
+      log("Ошибка сети: " + e);
+    }).finally(function(){
+      btn.disabled = false; btn.textContent = "Сохранить и опубликовать";
+    });
+  });
+
+  /* ---------- load & init ---------- */
+
+  fetch("/api/data").then(function(r){ return r.json(); }).then(function(d){
+    state = d;
+    ["stories","texts","posts"].forEach(function(k){ if(!Array.isArray(state[k])) state[k]=[]; });
+    ["index","about","programs","contact"].forEach(function(k){ if(!state[k] || typeof state[k]!=="object") state[k]={}; });
+    if(!state.index.columns) state.index.columns=[];
+    if(!state.about.columns) state.about.columns=[];
+    if(!state.about.serial_chars) state.about.serial_chars=[];
+    if(!state.programs.programs) state.programs.programs=[];
+    show("index");
+  }).catch(function(e){ log("Ошибка загрузки: " + e); });
+})();
+</script>
+</body>
+</html>

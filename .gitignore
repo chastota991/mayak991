@@ -1,6 +1,4 @@
 deploy.cmd
-server.js
-editor.html
 start-editor.cmd
 index-static-backup.html
 __pycache__/
