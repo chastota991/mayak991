@@ -6,7 +6,8 @@
       "text": "Но однажды ей просто захотелось, чтобы кто-нибудь спросил ещё раз.",
       "text_en": "But one day she simply wanted someone to ask one more time.",
       "text_full": "Она всегда говорила, что у неё всё хорошо. Когда дочь спрашивала, как дела, она отвечала почти не глядя: хорошо. Когда соседка интересовалась здоровьем, она улыбалась: всё в порядке. Когда на работе спрашивали, не нужна ли помощь, она качала головой: спасибо, справлюсь. Годами она привыкала, что этот ответ не требует объяснений, и люди принимали его за чистую монету.\n\nНо однажды вечером ей просто захотелось, чтобы кто-нибудь спросил её ещё раз. Не из вежливости, а по-настоящему — так, чтобы увидеть, что за словами что-то есть. Дочь допивала чай и собиралась уходить. Она как обычно заканчивала разговор: «Ну, у тебя же всё хорошо?» Женщина задержала дыхание на миг.\n\nИ впервые за много лет она не сказала «хорошо».",
-      "text_full_en": "She always said she was fine. When her daughter asked how she was, she would answer almost without looking: fine. When a neighbour asked about her health, she would smile: everything is in order. When at work they asked if she needed help, she shook her head: thank you, I can manage. For years she grew used to the idea that this answer needed no explanation, and people took it at face value.\n\nBut one evening she simply wanted someone to ask one more time. Not out of politeness, but genuinely — so that they would see that there was something behind the words. Her daughter was finishing her tea and getting ready to leave. As usual she was ending the conversation: “Well, you’re fine, aren’t you?” The woman held her breath for a moment.\n\nAnd for the first time in many years she did not say “fine.”"
+      "text_full_en": "She always said she was fine. When her daughter asked how she was, she would answer almost without looking: fine. When a neighbour asked about her health, she would smile: everything is in order. When at work they asked if she needed help, she shook her head: thank you, I can manage. For years she grew used to the idea that this answer needed no explanation, and people took it at face value.\n\nBut one evening she simply wanted someone to ask one more time. Not out of politeness, but genuinely — so that they would see that there was something behind the words. Her daughter was finishing her tea and getting ready to leave. As usual she was ending the conversation: “Well, you’re fine, aren’t you?” The woman held her breath for a moment.\n\nAnd for the first time in many years she did not say “fine.”",
+      "image": "images/1797713413305-mayak-hero.jpg"
     },
     {
       "title": "Письмо, которое отец так и не отправил",
@@ -102,23 +103,27 @@
         "title": "Маяк 99.1",
         "title_en": "Beacon 99.1",
         "text": "Надежда, жизненный путь, поиск себя и преодоление трудностей.",
-        "text_en": "Hope, the path of life, finding yourself, and overcoming hardship."
+        "text_en": "Hope, the path of life, finding yourself, and overcoming hardship.",
+        "image": "images/1797713413352-mayak-library.jpg"
       },
       {
         "num": "✦",
         "title": "Библиотека души",
         "title_en": "Library of the Soul",
         "text": "Философия, психология, короткие рассказы и размышления.",
-        "text_en": "Philosophy, psychology, short stories, and reflections."
+        "text_en": "Philosophy, psychology, short stories, and reflections.",
+        "image": "images/1797713413394-mayak-window.jpg"
       },
       {
         "num": "♥",
         "title": "Человеческое тепло",
         "title_en": "Human Warmth",
         "text": "Отношения, доброта, одиночество, поддержка и сострадание.",
-        "text_en": "Relationships, kindness, solitude, support, and compassion."
+        "text_en": "Relationships, kindness, solitude, support, and compassion.",
+        "image": "images/1797713413305-mayak-hero.jpg"
       }
-    ]
+    ],
+    "hero_image": "images/1797713413305-mayak-hero.jpg"
   },
   "about": {
     "title": "О проекте — Частота 99.1",
